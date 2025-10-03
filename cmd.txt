@@ -1,0 +1,19 @@
+npx create-next-app@latest nextjs-prisma-auth --typescript --tailwind --eslint
+
+npm install next react react-dom
+npm install prisma @prisma/client
+npm install bcryptjs jsonwebtoken
+
+
+npx prisma init
+npx prisma migrate dev --name init
+npx prisma generate
+
+
+//---tp create user and password
+brew services start postgresql
+
+psql postgres
+CREATE USER myuser WITH PASSWORD 'mypassword';
+CREATE DATABASE mydatabase;
+GRANT ALL PRIVILEGES ON DATABASE mydatabase TO myuser;
